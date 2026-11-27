@@ -1,3 +1,5 @@
 .wakatime-project
 .pnpm-store
 .DS_Store
+
+**/.claude/settings.local.json
