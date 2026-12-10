@@ -47,6 +47,18 @@
           "catalog": 30000,
           "execution": 30000
         }
+      },
+      "browse": {
+        "type": "local",
+        "command": [
+          "/Users/isaac/.local/bin/browse",
+          "mcp"
+        ],
+        "cwd": "/Users/isaac",
+        "pool": true,
+        "environment": {
+          "OPENCODE_BROWSER_RUNTIME": "auto-update"
+        }
       }
     }
   },
