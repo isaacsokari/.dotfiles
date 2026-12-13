@@ -1,0 +1,6 @@
+[tools]
+go = "latest"
+maven = "latest"
+node = "latest"
+ruby = "3.4.9"
+uv = "latest"
