@@ -42,6 +42,42 @@ rex.bind(leader .. ">[", "pane.copy_mode.enter")
 rex.bind(leader .. ">s", "session.switch")
 rex.bind(leader .. ">shift+4", "session.rename") -- $
 
+-- { and } swap the focused pane with the previous or next one, wrapping around.
+-- Rex's built-in pane.move only goes by direction.
+rex.action({
+	name = "swap_pane",
+	title = "Swap Pane with Previous or Next",
+	args = { step = "integer" },
+	run = function(ctx, args)
+		local view, err = rex.session.view({})
+		if err ~= nil then
+			error(err, 0)
+		end
+
+		for _, window in ipairs(view.windows) do
+			for _, layer in ipairs(window.layers) do
+				for i, block in ipairs(layer.blocks) do
+					if block.block_id == ctx.block_id then
+						local other = layer.blocks[(i - 1 + args.step) % #layer.blocks + 1]
+						if other.block_id ~= block.block_id then
+							local _, swap_err = rex.session.swap_blocks({
+								block_id = block.block_id,
+								other_block_id = other.block_id,
+							})
+							if swap_err ~= nil then
+								error(swap_err, 0)
+							end
+						end
+						return
+					end
+				end
+			end
+		end
+	end,
+})
+rex.bind(leader .. ">shift+[", "swap_pane", { step = -1 })
+rex.bind(leader .. ">shift+]", "swap_pane", { step = 1 })
+
 -- WezTerm
 -- ~/.wezterm.lua:42-46  { key = "Enter", mods = "SUPER", action = ToggleFullScreen }
 rex.bind("cmd+enter", "client.window.fullscreen.toggle")
