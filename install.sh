@@ -76,6 +76,7 @@ link_config "opencode"
 link_config "btop"
 link_config "lazygit"
 link_config "mise"
+link_config "rex"
 
 if [[ uname -eq "Darwin" ]]; then # mac os only config
   if which aerospace > /dev/null; then
