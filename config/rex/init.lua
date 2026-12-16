@@ -95,10 +95,18 @@ rex.action({
 		end
 	end,
 })
+-- left
 rex.bind(leader .. ">h", "focus_pane", { direction = "left" })
+rex.bind(leader .. ">Left", "focus_pane", { direction = "left" })
+-- down
 rex.bind(leader .. ">j", "focus_pane", { direction = "down" })
+rex.bind(leader .. ">Down", "focus_pane", { direction = "down" })
+-- up
 rex.bind(leader .. ">k", "focus_pane", { direction = "up" })
+rex.bind(leader .. ">Up", "focus_pane", { direction = "up" })
+-- right
 rex.bind(leader .. ">l", "focus_pane", { direction = "right" })
+rex.bind(leader .. ">Right", "focus_pane", { direction = "right" })
 
 -- ~/.config/tmux/conf/tmux-lean_bindings.conf:13  resize-pane -R 40
 -- tmux resizes by columns; Rex's amount is a percentage of the split.
